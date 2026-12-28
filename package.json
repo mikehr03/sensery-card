@@ -1,0 +1,11 @@
+{
+  "name": "sensery-card",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --check dist/sensery-card.js && node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
