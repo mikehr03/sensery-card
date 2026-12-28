@@ -11,6 +11,7 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(() => browser.close());
 
+// The font is fixed so that widths are the same everywhere. It is slightly wider than the Roboto of Home Assistant.
 /** A page with one Sensery ("dev1") and another ESPHome device ("dev2"). */
 async function open(t, { language = "en", width = 380, positions = true, admin = true } = {}) {
   const page = await browser.newPage({ viewport: { width: 1000, height: 1200 }, timezoneId: "Europe/Berlin" });
@@ -18,7 +19,7 @@ async function open(t, { language = "en", width = 380, positions = true, admin =
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   t.after(async () => { await page.close(); assert.deepEqual(errors, []); });
-  await page.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;font-family:'Liberation Sans',Arial,sans-serif"><div id="box" style="width:${width}px"></div>`);
+  await page.setContent(`<!doctype html><meta charset="utf-8"><style>:root{--ha-font-family-body:'Liberation Sans',Arial,sans-serif}</style><body style="margin:0"><div id="box" style="width:${width}px"></div>`);
   await page.evaluate(() => customElements.define("ha-card", class extends HTMLElement {}));
   await page.evaluate(({ language, positions, admin }) => {
     const values = {

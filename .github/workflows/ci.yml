@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium # also installs the Liberation fonts
       - run: npm test
 
   hacs:
