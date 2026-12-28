@@ -251,9 +251,9 @@ button:focus-visible{outline:2px solid var(--sc-accent);outline-offset:2px}
 .small .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .small .mini{width:92px;flex:none}
 .message{padding:6px 2px}.message h2{white-space:normal}.message p{margin:4px 0 0;color:var(--sc-sub)}
-@container (max-width:400px){.grid .name{font-size:13px;letter-spacing:-.01em}.radar text{font-size:17px}.hist text{font-size:15px}}
+@container (max-width:400px){.grid .row{gap:4px}.grid .name{font-size:13px;letter-spacing:-.01em}.grid .num{font-size:18px}.grid .num small{font-size:12px}.value:not(.hero){padding:11px 10px}.radar text{font-size:17px}.hist text{font-size:15px}}
 @container (max-width:200px){.small .more{display:none}.small .cube{width:46px}}
-@container (max-width:330px){.verdict{font-size:22px}.big{font-size:36px}.cube{width:84px}.value:not(.hero){padding:10px}.value .num{font-size:16px}.grid .row{gap:4px}.grid .name{font-size:12px}.num small{font-size:12px}.small .mini{display:none}.hero .top{padding-right:6px}}
+@container (max-width:330px){.verdict{font-size:22px}.big{font-size:36px}.cube{width:84px}.value:not(.hero){padding:10px}.grid .num{font-size:16px}.grid .name{font-size:12px}.num small{font-size:12px}.small .mini{display:none}.hero .top{padding-right:6px}}
 @container (max-width:300px){.grid{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:250px){.hero .cube{display:none}.who span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

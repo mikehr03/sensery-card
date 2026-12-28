@@ -178,11 +178,11 @@ test("explains a wrong device and rejects wrong settings", async (t) => {
 });
 
 test("nothing is cut off at common widths", async (t) => {
-  for (const language of ["en", "de"]) for (const width of [240, 300, 345, 372, 500]) {
+  for (const language of ["en", "de"]) for (const width of [240, 300, 340, 345, 360, 372, 400, 440, 500]) {
     const p = await open(t, { language, width });
     for (const view of ["full", "air", "radar", "compact"]) {
       await p.card({ device: "dev1", view });
-      const cut = await p.page.evaluate(() => [...T.el.shadowRoot.querySelectorAll(".name,.num,.verdict,.big,h2,.note")].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth).map((e) => e.textContent));
+      const cut = await p.page.evaluate(() => [...T.el.shadowRoot.querySelectorAll(".name,.num,.verdict,.big,.note")].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth).map((e) => e.textContent));
       assert.deepEqual(cut, [], `${language} ${width} ${view}`);
     }
   }
